@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "firmware-debugging-evaluation-harness"
+version = "0.1.0"
+description = "Compares structured debug data with direct debugger access for root cause analysis by a language model."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "A. Doğukan Gündemir" }]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "psutil>=5.9",
+    "pydantic>=2.7",
+    "safetensors>=0.4",
+    "scipy>=1.12",
+    "torch>=2.4",
+    "transformers>=4.56,<5.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-timeout>=2.3", "ruff>=0.5"]
+
+[project.scripts]
+firmware-harness = "harness.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+timeout = 110
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP"]
