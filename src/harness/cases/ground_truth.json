@@ -1,0 +1,51 @@
+{
+  "timer-1": {
+    "function": "load_programme", "line_text": "unit->programme = found;",
+    "fault_class": "null_pointer", "signal": "SIGSEGV", "crash_function": "enter_step"
+  },
+  "timer-2": {
+    "function": "tick", "line_text": "unit->remaining--;",
+    "fault_class": "integer_wraparound", "signal": "SIGABRT", "crash_function": "check_unit"
+  },
+  "timer-3": {
+    "function": "record_history", "line_text": "uint8_t slot = unit->history_count;",
+    "fault_class": "out_of_bounds_write", "signal": "SIGABRT", "crash_function": "record_history"
+  },
+  "timer-4": {
+    "function": "pause_unit", "line_text": "unit->mode = MODE_PAUSED;",
+    "fault_class": "invalid_state_transition", "signal": "SIGABRT", "crash_function": "check_unit"
+  },
+  "sensor-1": {
+    "function": "clear", "line_text": "count_ = 0;",
+    "fault_class": "stale_index", "signal": "SIGABRT", "crash_function": "newest_value"
+  },
+  "sensor-2": {
+    "function": "publish", "line_text": "pool_.release(report);",
+    "fault_class": "use_after_free", "signal": "SIGABRT", "crash_function": "send"
+  },
+  "sensor-3": {
+    "function": "push_batch",
+    "line_text": "const std::uint8_t space = static_cast<std::uint8_t>(kCapacity - count_ - kReserve);",
+    "fault_class": "integer_wraparound", "signal": "SIGABRT", "crash_function": "push_batch"
+  },
+  "sensor-4": {
+    "function": "push", "line_text": "const bool full = count_ > kCapacity;",
+    "fault_class": "out_of_bounds_write", "signal": "SIGABRT", "crash_function": "verify"
+  },
+  "link-1": {
+    "function": "on_grant", "line_text": "link->state = LINK_ACTIVE;",
+    "fault_class": "invalid_state_transition", "signal": "SIGABRT", "crash_function": "transmit"
+  },
+  "link-2": {
+    "function": "on_ack", "line_text": "release_frame(frame);",
+    "fault_class": "use_after_free", "signal": "SIGABRT", "crash_function": "transmit"
+  },
+  "link-3": {
+    "function": "on_data", "line_text": "struct frame *frame = acquire_frame(link);",
+    "fault_class": "null_pointer", "signal": "SIGSEGV", "crash_function": "on_data"
+  },
+  "link-4": {
+    "function": "drop_bearer", "line_text": "link->bearer_count--;",
+    "fault_class": "stale_index", "signal": "SIGABRT", "crash_function": "current_bearer"
+  }
+}
