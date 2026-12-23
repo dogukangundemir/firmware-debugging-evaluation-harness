@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "firmware-debugging-evaluation-harness"
 version = "0.1.0"
-description = "Compares structured debug data with direct debugger access for root cause analysis by a language model."
+description = "Tests whether a local language model finds firmware faults better from a prepared crash summary or by querying GDB."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
